@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ledger - Expense Tracker</title>
+<meta name="description" content="A private expense, income, investment and credit-card tracker.">
+<meta name="theme-color" content="#f1e9d8" id="themeColor">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ledger">
+<link rel="stylesheet" href="css/style.css">
+<script>/* apply the saved theme before first paint (no flash) */
+(function(){try{var t=localStorage.getItem('ledger:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="screen" id="authScreen" hidden></div>
+<!-- PIN LOCK -->
+<div class="screen" id="lockScreen" hidden></div>
+
+<!-- THE APP -->
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <h1>The Ledger</h1>
+    <div class="tools">
+      <button class="ghost hide-m" data-act="repeat" title="Repeat the last entry with today's date">Repeat last</button>
+      <button class="ghost" data-act="theme" id="themeBtn" title="Switch paper / night theme">Night</button>
+      <button class="hide-m" data-act="add">+ Add entry</button>
+    </div>
+  </div>
+  <div class="sub"><span id="today"></span><span class="sync" id="sync">Local</span><span id="demoTag" hidden>Demo mode</span></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="log"><span class="ico">&#8801;</span>Log</button>
+    <button data-tab="analysis"><span class="ico">&#9684;</span>Analysis</button>
+    <button data-tab="accounts"><span class="ico">&#9635;</span>Accounts</button>
+    <button data-tab="plan"><span class="ico">&#9672;</span>Plan</button>
+    <button data-tab="settings"><span class="ico">&#9881;&#xFE0E;</span>Settings</button>
+  </nav>
+
+  <main>
+    <section class="view" id="v-log"></section>
+    <section class="view" id="v-analysis" hidden></section>
+    <section class="view" id="v-accounts" hidden></section>
+    <section class="view" id="v-plan" hidden></section>
+    <section class="view" id="v-settings" hidden></section>
+  </main>
+</div>
+
+<button class="fab" id="fab" data-act="add" aria-label="Add entry" hidden>+</button>
+<div id="printArea"></div>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views.js"></script>
+<script src="js/views2.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
