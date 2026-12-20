@@ -229,11 +229,11 @@ L.initAuth = async () => {
 };
 /* first-ever login: create default categories + Cash account (deterministic ids => no duplicates) */
 L.ensureDefaults = () => {
-  if (L.S.settings.id) return;
-  const u = L.uid || 'demo';
-  DEFAULT_CATS.forEach(c => { if (!L.S.categories.some(x => x.name === c[0] && x.kind === c[1])) L.put('categories', { id: L.detId(u + ':cat:' + c[1] + ':' + c[0]), name: c[0], kind: c[1], color: c[2], budget: 0 }, { silent: true }); });
-  if (!L.S.accounts.length) L.put('accounts', { id: L.detId(u + ':acc:Cash'), name: 'Cash', type: 'cash', opening_balance: 0, credit_limit: null, statement_day: null, due_day: null, color: '#3e7d4f', archived: false }, { silent: true });
-  L.setSettings({});
+  const u = L.uid || 'demo', first = !L.S.settings.id;
+  /* categories are restored whenever there are none (also heals a first sync that failed) */
+  if (!L.S.categories.length) DEFAULT_CATS.forEach(c => L.put('categories', { id: L.detId(u + ':cat:' + c[1] + ':' + c[0]), name: c[0], kind: c[1], color: c[2], budget: 0 }, { silent: true }));
+  if (first && !L.S.accounts.length) L.put('accounts', { id: L.detId(u + ':acc:Cash'), name: 'Cash', type: 'cash', opening_balance: 0, credit_limit: null, statement_day: null, due_day: null, color: '#3e7d4f', archived: false }, { silent: true });
+  if (first) L.setSettings({}); else changed();
 };
 
 /* ---------- calculations ---------- */
