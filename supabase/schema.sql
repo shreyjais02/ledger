@@ -123,6 +123,15 @@ create table if not exists public.settings (
 );
 
 -- =====================================================================
+--  PERMISSIONS: let logged-in users use the tables (RLS below limits them to their own rows).
+--  Newer Supabase projects do not do this automatically.
+-- =====================================================================
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+
+
+-- =====================================================================
 --  SECURITY: Row Level Security - each user sees ONLY their own rows
 -- =====================================================================
 do $$

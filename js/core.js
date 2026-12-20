@@ -176,6 +176,7 @@ L.flush = async () => {
       if (res.error) {
         if (isNet(res.error)) { L.setStatus('offline'); return; }
         if (res.error.code === 'PGRST301' || res.status === 401) { L.setStatus('error'); L.emit('error', 'Session expired - please sign in again.'); return; }
+        if (res.error.code === '42501') { L.setStatus('error'); L.emit('error', 'Database permission problem - run the latest supabase/schema.sql in the SQL Editor, then reload. Your changes are kept.'); return; }
         console.warn('sync error', op, res.error);
         L.emit('error', 'Could not save one change: ' + res.error.message);
         Q.shift(); persist(); L.needsPull = true; continue;
